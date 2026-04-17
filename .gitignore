@@ -1,0 +1,22 @@
+# Environment
+.env
+
+# Mosquitto runtime data (generated at runtime, not for version control)
+mosquitto/data/
+mosquitto/log/
+mosquitto/config/passwd
+
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.mypy_cache/
+.pytest_cache/
+.python-version
+
+# macOS
+.DS_Store
+
+# Temp / debug
+temp/
+debug/

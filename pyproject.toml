@@ -1,0 +1,14 @@
+[project]
+name = "mosquitto"
+version = "0.1.0"
+description = "Eclipse Mosquitto MQTT broker running in Docker Compose"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "paho-mqtt>=2.0",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.9",
+]
