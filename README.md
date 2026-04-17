@@ -71,16 +71,27 @@ mosquitto_pub -h localhost -p 1883 -t "test/hello" -m "world" -u <username> -P <
 
 ### Python (paho-mqtt)
 
-```python
-import paho.mqtt.client as mqtt
+Add your credentials to `.env`, then run the demo to see the full publish/subscribe flow in one terminal:
 
-client = mqtt.Client()
-client.username_pw_set("username", "password")
-client.connect("localhost", 1883)
-
-client.publish("test/hello", "world")
-client.disconnect()
+```bash
+python examples/demo.py
 ```
+
+The demo connects a subscriber and a publisher, sends five sample messages on `demo/#`, and prints a delivery summary. Individual scripts are also available:
+
+```bash
+# terminal 1 — subscribe to any topic
+python examples/subscribe.py --topic "test/#"
+
+# terminal 2 — publish a message
+python examples/publish.py test/hello "world"
+
+# override broker or credentials inline
+python examples/publish.py sensors/temp 22.5 --host 192.168.1.10 --qos 1 --retain
+```
+
+All scripts read `MQTT_HOST`, `MQTT_PORT`, `MQTT_USERNAME`, `MQTT_PASSWORD`, and `MQTT_TOPIC`
+from `.env` automatically. Run `--help` on any script for the full option list.
 
 ## Configuration
 
@@ -103,6 +114,10 @@ Then restart: `docker compose restart mosquitto`
 
 ```text
 mosquitto/
+├── examples/
+│   ├── demo.py              # run pub + sub together in one terminal
+│   ├── publish.py           # publish a single message
+│   └── subscribe.py         # subscribe and stream incoming messages
 ├── mosquitto/
 │   ├── config/
 │   │   ├── mosquitto.conf   # broker configuration
